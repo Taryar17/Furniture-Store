@@ -1,0 +1,1 @@
+{"version":3,"file":"healthController.d.ts","sourceRoot":"","sources":["../../src/controllers/healthController.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAE1D,UAAU,aAAc,SAAQ,OAAO;IACrC,MAAM,CAAC,EAAE,MAAM,CAAC;CACjB;AAED,eAAO,MAAM,WAAW,GACtB,KAAK,aAAa,EAClB,KAAK,QAAQ,EACb,MAAM,YAAY,SAGnB,CAAC"}
