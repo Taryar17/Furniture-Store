@@ -11,6 +11,7 @@ import authRoutes from "./routes/v1/web/auth";
 import profileRoutes from "./routes/v1/api/user";
 import userRoutes from "./routes/v1/admin/user";
 import { auth } from "./middlewares/auth";
+import { authorise } from "./middlewares/authorise";
 import cookieParser from "cookie-parser";
 import i18next from "i18next";
 import Backend from "i18next-fs-backend";

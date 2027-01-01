@@ -1,3 +1,4 @@
 {
-  "welcome": "Welcome to our Furniture Store"
+  "welcome": "Welcome to our Furniture Store",
+  "changeLan": "Language successfully change to {{ lang }}"
 }
