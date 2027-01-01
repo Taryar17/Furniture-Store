@@ -1,13 +1,40 @@
 import { Request, Response, NextFunction } from "express";
+import { getUserById } from "../services/authService";
+import { checkUserNotExists } from "../utils/auth";
+import { errorCode } from "../configs/errorCode";
+import { createError } from "../utils/errors";
 
 interface CustomRequest extends Request {
   userId?: number;
+  user?: any;
 }
 
-export const authorise = (
-  req: CustomRequest,
-  res: Response,
-  next: NextFunction,
-) => {
-  next();
+export const authorise = (permission: boolean, ...roles: string[]) => {
+  return async (req: CustomRequest, res: Response, next: NextFunction) => {
+    const userId = req.userId;
+    const user = await getUserById(userId!);
+    checkUserNotExists(user);
+    const result = roles.includes(user!.role);
+    if (permission && !result) {
+      return next(
+        createError(
+          "You are not authorised to access this resource",
+          403,
+          errorCode.unauthorised,
+        ),
+      );
+    }
+
+    if (!permission && result) {
+      return next(
+        createError(
+          "You are not authorised to access this resource",
+          403,
+          errorCode.unauthorised,
+        ),
+      );
+    }
+    req.user = user;
+    next();
+  };
 };
